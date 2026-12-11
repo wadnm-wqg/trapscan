@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="TrapScan — a live Solana pool scanner that scores wash-trading and exit-liquidity traps before you trade." />
+  <title>TrapScan — Solana pool trap scanner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">▲</span>
+      <div class="brandtext">
+        <h1>TRAPSCAN</h1>
+        <span class="tagline">solana pool forensics · live</span>
+      </div>
+    </div>
+    <div class="live">
+      <span class="dot" id="dot"></span>
+      <span id="liveLabel">live</span>
+      <span class="sep">·</span>
+      <span>refresh in <span id="countdown">60</span>s</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="statgrid" aria-label="Scan summary">
+      <div class="stat"><span class="k">pools scanned</span><span class="v" id="s-scanned">–</span></div>
+      <div class="stat trap"><span class="k">traps detected</span><span class="v" id="s-traps">–</span></div>
+      <div class="stat"><span class="k">volume inside traps</span><span class="v" id="s-vol">–</span></div>
+      <div class="stat"><span class="k">median liquidity</span><span class="v" id="s-median">–</span></div>
+    </section>
+
+    <section class="controls">
+      <div class="chips" role="group" aria-label="Risk filter">
+        <button class="chip on" data-band="ALL">All</button>
+        <button class="chip" data-band="TRAP">Traps</button>
+        <button class="chip" data-band="WATCH">Watch</button>
+        <button class="chip" data-band="CLEAN">Clean</button>
+        <button class="chip" data-band="FRESH">Fresh &lt;6h</button>
+      </div>
+      <div class="ctl-right">
+        <input id="search" type="search" placeholder="Search token or pair…" aria-label="Search token" />
+        <select id="sort" aria-label="Sort by">
+          <option value="score">Trap score</option>
+          <option value="vol24">24h volume</option>
+          <option value="liq">Liquidity</option>
+          <option value="chg24">24h change</option>
+          <option value="ageH">Newest</option>
+        </select>
+      </div>
+    </section>
+
+    <p class="meta" id="meta">Scanning Solana pools…</p>
+
+    <section class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th>token / pair</th>
+            <th class="num">price</th>
+            <th class="num">24h</th>
+            <th class="num">vol 24h</th>
+            <th class="num">liquidity</th>
+            <th class="num">buys / sells</th>
+            <th class="num">trap</th>
+            <th>flags</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="error" id="error" hidden></p>
+    </section>
+
+    <p class="footnote">
+      Trap score blends volume/liquidity churn, book thinness, sell pressure, price action and pool age —
+      every input is live CoinGecko onchain data. Click any row for the exit calculator: what $1,000 actually costs you in price impact.
+    </p>
+  </main>
+
+  <aside class="drawer" id="detail" aria-label="Pool detail" hidden>
+    <button class="drawer-close" id="closeDetail" aria-label="Close detail">×</button>
+    <div id="detailBody"></div>
+  </aside>
+
+  <footer>
+    <span>TrapScan · built for the Long Tail hackathon by CoinGecko × Superteam</span>
+    <span class="links">
+      <a href="https://tokencheck-ftqinp9pg78.qoder.zone" target="_blank" rel="noopener">TokenCheck</a>
+      <a href="https://solbrief-ftqinp9pg78.qoder.zone" target="_blank" rel="noopener">SolBrief</a>
+      <a href="https://github.com/wadnm-wqg/trapscan" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
